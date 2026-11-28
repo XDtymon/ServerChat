@@ -1,0 +1,41 @@
+# Plugin name
+name: PluginTemplate
+
+# Description
+description: $description
+
+# Prefix
+prefix: PluginTemplate
+
+# Version
+version: '${version}'
+
+# Plugin's classes
+
+## MAIN
+main: dev.pewienkot.pluginTemplate.PluginTemplate
+## BOOTSTRAP
+bootstrap: dev.pewienkot.pluginTemplate.PluginTemplateBootstrap
+## LOADER
+loader: dev.pewienkot.pluginTemplate.PluginTemplateLoader
+
+# Plugin's Minecraft Version
+api-version: '26.3'
+
+# Load Type
+load: POSTWORLD
+
+# Authors
+authors:
+  - PewienKot_ [coding]
+
+# Website
+website: None
+
+# Permissions
+permissions:
+
+  ## ADMIN
+  generators.admin:
+    default: op
+    children: []

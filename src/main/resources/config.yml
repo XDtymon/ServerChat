@@ -1,0 +1,65 @@
+#
+#
+#    /$$$$$$$  /$$                     /$$        /$$$$$$$$                                /$$             /$$
+#   | $$__  $$| $$                    |__/       |__  $$__/                               | $$            | $$
+#   | $$  \ $$| $$ /$$   /$$  /$$$$$$  /$$ /$$$$$$$ | $$  /$$$$$$  /$$$$$$/$$$$   /$$$$$$ | $$  /$$$$$$  /$$$$$$    /$$$$$$
+#   | $$$$$$$/| $$| $$  | $$ /$$__  $$| $$| $$__  $$| $$ /$$__  $$| $$_  $$_  $$ /$$__  $$| $$ |____  $$|_  $$_/   /$$__  $$
+#   | $$____/ | $$| $$  | $$| $$  \ $$| $$| $$  \ $$| $$| $$$$$$$$| $$ \ $$ \ $$| $$  \ $$| $$  /$$$$$$$  | $$    | $$$$$$$$
+#   | $$      | $$| $$  | $$| $$  | $$| $$| $$  | $$| $$| $$_____/| $$ | $$ | $$| $$  | $$| $$ /$$__  $$  | $$ /$$| $$_____/
+#   | $$      | $$|  $$$$$$/|  $$$$$$$| $$| $$  | $$| $$|  $$$$$$$| $$ | $$ | $$| $$$$$$$/| $$|  $$$$$$$  |  $$$$/|  $$$$$$$
+#   |__/      |__/ \______/  \____  $$|__/|__/  |__/|__/ \_______/|__/ |__/ |__/| $$____/ |__/ \_______/   \___/   \_______/
+#                             /$$  \ $$                                          | $$
+#                            |  $$$$$$/                                          | $$
+#                            \______/                                           |__/
+#
+# https://patorjk.com/software/taag/#p=display&f=Big+Money-ne&t=PluginTemplate&x=none&v=4&h=4&w=80&we=false
+#
+# Version: 0.1.0v
+# Authors:
+# - PewienKot_
+
+#
+#   GENERAL
+#
+
+
+# Language of the plugin
+# Available languages: en, pl
+language: en
+
+# How often should the plugin be updated?
+# In ticks
+# Available options: 1, 2, 4, 5, 10, 20
+update-time: 1
+
+
+#
+# DATABASE
+#
+
+database:
+
+  # Database type
+  # SQLITE or MY_SQL
+  type: SQLITE
+
+  # If MY_SQL does not work, switch to SQLITE and inform the console.
+  # If false, a failing MY_SQL means no database at all.
+  fallback-to-sqlite: true
+
+  # true = items of slots removed from this config are deleted from the database,
+  # false = they are kept (and come back if the slot is added again)
+  purge-removed-slots: false
+
+  # Database type settings
+
+  sqlite:
+    file: database.db
+
+  mysql:
+    host: localhost
+    port: 3306
+    database: armory
+    username: root
+    password: "root"
+    use-ssl: false
