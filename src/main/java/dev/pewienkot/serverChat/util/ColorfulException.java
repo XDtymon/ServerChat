@@ -1,8 +1,8 @@
-package dev.pewienkot.pluginTemplate.util;
+package dev.pewienkot.serverChat.util;
 
-import dev.pewienkot.pluginTemplate.PluginTemplate;
-import dev.pewienkot.pluginTemplate.messages.Message;
-import dev.pewienkot.pluginTemplate.messages.Messages;
+import dev.pewienkot.serverChat.ServerChatPlugin;
+import dev.pewienkot.serverChat.messages.Message;
+import dev.pewienkot.serverChat.messages.Messages;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
@@ -23,7 +23,7 @@ public abstract class ColorfulException extends RuntimeException {
     this.placeholders = TagResolver.resolver(placeholders);
   }
 
-  public ColorfulException(PluginTemplate plugin, Function<Messages, Message> factory, TagResolver... placeholders) {
+  public ColorfulException(ServerChatPlugin plugin, Function<Messages, Message> factory, TagResolver... placeholders) {
     this(factory.apply(plugin.messages()), placeholders);
   }
 

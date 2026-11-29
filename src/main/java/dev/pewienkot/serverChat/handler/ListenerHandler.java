@@ -1,6 +1,8 @@
-package dev.pewienkot.pluginTemplate.handler;
+package dev.pewienkot.serverChat.handler;
 
-import dev.pewienkot.pluginTemplate.PluginTemplate;
+import dev.pewienkot.serverChat.ServerChatPlugin;
+import dev.pewienkot.serverChat.handler.chat.ChatMessageEvent;
+import dev.pewienkot.serverChat.handler.listener.PlayerEventsListener;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.PluginManager;
@@ -18,13 +20,13 @@ public class ListenerHandler {
 
     // ====================================== FIELDS
 
-    private final PluginTemplate plugin;
+    private final ServerChatPlugin plugin;
     private final PluginManager pm;
 
     /** All plugin's {@link Listener} */
     private List<Listener> listeners;
 
-    public ListenerHandler(PluginTemplate plugin) {
+    public ListenerHandler(ServerChatPlugin plugin) {
         this.plugin = plugin;
         this.pm = plugin.getServer().getPluginManager();
 
@@ -38,7 +40,8 @@ public class ListenerHandler {
     public void initializeListeners() {
 
         listeners = new ArrayList<>(List.of(
-
+            new PlayerEventsListener(plugin),
+            new ChatMessageEvent(plugin)
         ));
     }
 

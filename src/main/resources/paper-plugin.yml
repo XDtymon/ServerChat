@@ -1,11 +1,11 @@
 # Plugin name
-name: PluginTemplate
+name: ServerChat
 
 # Description
 description: $description
 
 # Prefix
-prefix: PluginTemplate
+prefix: ServerChat
 
 # Version
 version: '${version}'
@@ -13,11 +13,7 @@ version: '${version}'
 # Plugin's classes
 
 ## MAIN
-main: dev.pewienkot.pluginTemplate.PluginTemplate
-## BOOTSTRAP
-bootstrap: dev.pewienkot.pluginTemplate.PluginTemplateBootstrap
-## LOADER
-loader: dev.pewienkot.pluginTemplate.PluginTemplateLoader
+main: dev.pewienkot.serverChat.ServerChatPlugin
 
 # Plugin's Minecraft Version
 api-version: '26.3'
@@ -29,6 +25,13 @@ load: POSTWORLD
 authors:
   - PewienKot_ [coding]
 
+# Dependencies
+dependencies:
+  server:
+    LuckPerms:
+      required: false
+      load: BEFORE
+
 # Website
 website: None
 
@@ -36,6 +39,29 @@ website: None
 permissions:
 
   ## ADMIN
-  generators.admin:
+  serverchat.admin:
     default: op
-    children: []
+    children:
+      - serverchat.bypass-filter
+      - serverchat.color
+
+
+  serverchat.bypass-filter:
+    default: false
+
+  serverchat.color:
+    default: false
+
+  ## PLAYER
+  serverchat.player:
+    default: true
+    children:
+      - serverchat.message.use
+      - serverchat.message.reply
+
+
+  serverchat.message.use:
+    default: false
+
+  serverchat.message.reply:
+    default: false

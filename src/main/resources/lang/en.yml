@@ -1,0 +1,64 @@
+
+#
+# PLUGIN LANG
+# Version: EN
+#
+
+
+# Plugin's prefix
+prefix: "<gold>ServerChat <yellow>» <reset>"
+
+# Plugin's main messages
+plugin:
+  reload: "<prefix> <gold>Plugin <green>has been successfully reloaded!"
+  abort: "<prefix> <red>Plugin had <dark_red><b>crashed</b>"
+
+# Player's main messages
+player:
+  # Placeholders: <player>
+  never-played: "<prefix> <red>Player <white><player></white> had never played on this server!"
+  # Placeholders: <player>
+  offline: "<prefix> <red>Player <white><player></white> is offline!"
+
+# Database messages
+database:
+  # ---------- Errors
+  error-config: "<prefix> <gold>DB<gray>'s <red>config <dark_grey>[database section in config.yml] <red>is missing!"
+  # Placeholders: <type>
+  error-jdbc: "<prefix> <gold>JDBC driver <red>has not been found for <white><type>"
+  # Placeholders: <type>
+  error-type: "<prefix> <red>Unknown <gold>DB <red>type <white><type><gray>. <red>Use <gold>MY_SQL <red>or <gold>SQLITE! <dark_red>Falling back to SQLITE...."
+  error-tables: "<prefix> <red>Failed to create <gold>DB <red>tables! <dark_red>StackTrace:<reset> <e>"
+  error-connect: "<prefix> <red>Failed to connect to the <gold>DB<red>! <dark_red>StackTrace:<reset> <e>"
+
+  # ---------- Connection
+  connected: "<prefix> <gold>DB <green>has successfully connected!"
+  disconnected: "<prefix> <gold>DB <green>has successfully disconnected!"
+  reload: "<prefix> <green>The <gold>DB <green>has been reloaded!"
+  reload-error: "<prefix> <red>The <gold>DB <red>reload has failed! Features stay locked."
+
+  # ---------- Toggling
+  locked: "<prefix> <red>Any features using the <gold>DB <red>were locked!"
+  # Placeholders: <state>
+  toggle: "<prefix> <gray>The <gold>DB <gray>has been toggled. <red>Locked: <white><state></white>"
+  still-disconnected: "<prefix> <red>Failed to toggle the <gold>DB<red>. It's still disconnected!"
+
+# Chat messages / info
+chat:
+  message-not-allowed: "<prefix> <red>Typed message contains illegal chars!"
+  ignore:
+    empty-error: "<prefix> <red>You don't have anyone marked as ignored!"
+    # Placeholders: <player>
+    player-not-ignored-error: "<prefix> <red>Player <white><player> <red>is not being ignored!"
+    # Placeholders: <player>
+    player-save-error: "<prefix> <red>Failed to save <white><player><red>'s ignore data!"
+    # Placeholders: <player>
+    player-load-error: "<prefix> <red>Failed to load <white><player><red>'s ignore data!"
+
+# Direct Message / Reply messages
+message:
+  no-args: "<prefix> <gray>Usage: <white>/message <player> <message>"
+  self: "<prefix> <red>You cannot send a direct message to yourself!"
+  reply:
+    no-args: "<prefix> <gray>Usage: <white>/reply <message>"
+    no-target: "<prefix> <red>You do not have anyone to reply to!"

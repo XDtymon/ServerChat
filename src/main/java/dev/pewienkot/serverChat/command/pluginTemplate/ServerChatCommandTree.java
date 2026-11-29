@@ -1,9 +1,9 @@
-package dev.pewienkot.pluginTemplate.command.pluginTemplate;
+package dev.pewienkot.serverChat.command.pluginTemplate;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import dev.pewienkot.pluginTemplate.PluginTemplate;
-import dev.pewienkot.pluginTemplate.command.CommandBase;
+import dev.pewienkot.serverChat.ServerChatPlugin;
+import dev.pewienkot.serverChat.command.CommandBase;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 
@@ -13,14 +13,14 @@ import java.util.List;
  * Simple CommandTree
  * This one is used for <code>reload</code>s
  */
-public class PluginTemplateCommandTree extends CommandBase {
+public class ServerChatCommandTree extends CommandBase {
 
     /** List of Tree's branches **/
     private final List<CommandBase> branches;
 
     // ========================================= REGISTRY
 
-    public PluginTemplateCommandTree(PluginTemplate plugin) {
+    public ServerChatCommandTree(ServerChatPlugin plugin) {
         super(plugin);
 
         this.branches = List.of(
@@ -33,7 +33,7 @@ public class PluginTemplateCommandTree extends CommandBase {
     /** @return CommandTree's root  **/
     public LiteralCommandNode<CommandSourceStack> create() {
 
-        String mainCommand = "pluginTemplate";
+        String mainCommand = "serverChat";
 
         // Main command
         var root = Commands.literal(mainCommand)
@@ -62,7 +62,7 @@ public class PluginTemplateCommandTree extends CommandBase {
     /** @return View permission value of the command **/
     @Override
     public String viewPermission() {
-        return "pluginTemplate.admin";
+        return "serverchat.admin";
     }
 
     // ==================================== EXECUTE

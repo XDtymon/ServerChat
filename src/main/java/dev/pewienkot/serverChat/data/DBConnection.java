@@ -1,13 +1,12 @@
-package dev.pewienkot.pluginTemplate.data;
+package dev.pewienkot.serverChat.data;
 
-import dev.pewienkot.pluginTemplate.PluginTemplate;
-import dev.pewienkot.pluginTemplate.messages.Messages;
+import dev.pewienkot.serverChat.ServerChatPlugin;
+import dev.pewienkot.serverChat.messages.Messages;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.configuration.ConfigurationSection;
 
-import javax.naming.Name;
 import java.io.File;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -17,7 +16,7 @@ import java.util.Locale;
 
 public class DBConnection {
 
-    private final PluginTemplate plugin;
+    private final ServerChatPlugin plugin;
     private final Messages msg;
 
     public enum DBType {
@@ -33,14 +32,13 @@ public class DBConnection {
     private Connection connection;
     private DBType type = DBType.SQLITE;
 
-    public DBConnection(PluginTemplate plugin) {
+    public DBConnection(ServerChatPlugin plugin) {
         this.plugin = plugin;
         this.msg = plugin.messages();
 
         type = parseDBType(plugin.getConfig().getString("database.type"));
     }
 
-    // ====================================
     // ======================================= CONNECTING
 
     /**

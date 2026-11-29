@@ -1,4 +1,4 @@
-package dev.pewienkot.pluginTemplate.messages;
+package dev.pewienkot.serverChat.messages;
 
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;

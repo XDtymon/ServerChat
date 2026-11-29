@@ -1,10 +1,10 @@
-package dev.pewienkot.pluginTemplate.command;
+package dev.pewienkot.serverChat.command;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import dev.pewienkot.pluginTemplate.PluginTemplate;
-import dev.pewienkot.pluginTemplate.messages.Messages;
+import dev.pewienkot.serverChat.ServerChatPlugin;
+import dev.pewienkot.serverChat.messages.Messages;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.argument.resolvers.selector.PlayerSelectorArgumentResolver;
 import org.bukkit.command.CommandSender;
@@ -22,9 +22,9 @@ public abstract class CommandBase {
 
     // ========================================= FIELDS
 
-    protected final PluginTemplate plugin;
+    protected final ServerChatPlugin plugin;
 
-    protected CommandBase(PluginTemplate plugin) {
+    protected CommandBase(ServerChatPlugin plugin) {
         this.plugin = plugin;
     }
 

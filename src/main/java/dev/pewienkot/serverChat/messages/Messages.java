@@ -1,6 +1,6 @@
-package dev.pewienkot.pluginTemplate.messages;
+package dev.pewienkot.serverChat.messages;
 
-import dev.pewienkot.pluginTemplate.PluginTemplate;
+import dev.pewienkot.serverChat.ServerChatPlugin;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.configuration.file.FileConfiguration;
 
@@ -24,6 +24,12 @@ public class Messages {
     public final Message PLUGIN_RELOAD;
     public final Message PLUGIN_ABORT;
 
+    /** Placeholders: <code>'player'</code> **/
+    public final Message PLAYER_NEVER_PLAYED;
+    /** Placeholders: <code>'player'</code> **/
+    public final Message PLAYER_OFFLINE;
+
+
     // ========================================= DATABASE MESSAGES
 
     // ---------- DATABASE ERRORS
@@ -44,8 +50,29 @@ public class Messages {
     public final Message DATABASE_TOGGLE;
     public final Message DATABASE_STILL_DISCONNECTED;
 
+    // ---------- CHAT IGNORE
+    public final Message CHAT_IGNORE_EMPTY;
+    /** Placeholders: <code>'player'</code> **/
+    public final Message CHAT_PLAYER_NOT_IGNORED;
+    /** Placeholders: <code>'player'</code> **/
+    public final Message CHAT_IGNORE_SAVE_ERROR;
+    /** Placeholders: <code>'player'</code> **/
+    public final Message CHAT_IGNORE_LOAD_ERROR;
+
+    // ---------- CHAT
+    public final Message CHAT_MESSAGE_NOT_ALLOWED;
+
+    // ---------- MESSAGE & REPLY
+    public final Message MESSAGE_ILLEGAL_ARGS;
+    public final Message MESSAGE_SELF;
+    public final Message REPLY_ILLEGAL_ARGS;
+    public final Message REPLY_NO_TARGET;
+
+
+
+
     // ======================================================== REGISTRY
-    public Messages(PluginTemplate plugin) {
+    public Messages(ServerChatPlugin plugin) {
 
         langFile = plugin.configuration().lang();
         configFile = plugin.getConfig();
@@ -62,6 +89,16 @@ public class Messages {
         PLUGIN_ABORT = textFromLang(
                 "plugin.abort",
                 "<prefix> <red>Plugin had <dark_red><b>crashed</b>"
+        );
+
+        PLAYER_NEVER_PLAYED = textFromLang(
+                "player.never-played",
+                "<prefix> <red>Player <white><player></white> had never played on this server!"
+        );
+
+        PLAYER_OFFLINE = textFromLang(
+                "player.offline",
+                "<prefix> <red>Player <white><player></white> is offline!"
         );
 
         // ------------------------------------------------------------------------------------------------------------------ DATABASE MAIN
@@ -126,6 +163,56 @@ public class Messages {
         DATABASE_STILL_DISCONNECTED = textFromLang(
                 "database.still-disconnected",
                 "<prefix> <red>Failed to toggle the <gold>DB<red>. It's still disconnected!"
+        );
+
+        // ------------------------------------------------------------------------------------------------------------------ CHAT IGNORE ERROR
+        CHAT_IGNORE_EMPTY = textFromLang(
+                "chat.ignore.empty-error",
+                "<prefix> <red>You don't have anyone marked as ignored!"
+        );
+
+        CHAT_PLAYER_NOT_IGNORED = textFromLang(
+                "chat.ignore.player-not-ignored-error",
+                "<prefix> <red>Player <white><player> <red>is not being ignored!"
+        );
+
+        CHAT_IGNORE_SAVE_ERROR = textFromLang(
+                "chat.ignore.player-save-error",
+                "<prefix> <red>Failed to save <white><player><red>'s ignore data!"
+        );
+
+        CHAT_IGNORE_LOAD_ERROR = textFromLang(
+                "chat.ignore.player-load-error",
+                "<prefix> <red>Failed to load <white><player><red>'s ignore data!"
+        );
+
+        // ------------------------------------------------------------------------------------------------------------------ CHAT
+
+        CHAT_MESSAGE_NOT_ALLOWED = textFromLang(
+                "chat.message-not-allowed",
+                "<prefix> <red>Typed message contains illegal chars!"
+        );
+
+        // ------------------------------------------------------------------------------------------------------------------ MESSAGE
+
+        MESSAGE_ILLEGAL_ARGS = textFromLang(
+                "message.no-args",
+                "<prefix> <gray>Usage: <white>/message <player> <message>"
+        );
+
+        MESSAGE_SELF = textFromLang(
+                "message.self",
+                "<prefix> <red>You cannot send a direct message to yourself!"
+        );
+
+        REPLY_ILLEGAL_ARGS = textFromLang(
+                "message.reply.no-args",
+                "<prefix> <gray>Usage: <white>/message <player> <message>"
+        );
+
+        REPLY_NO_TARGET = textFromLang(
+                "message.reply.no-args",
+                "<prefix> <red>You do not have anyone to reply to!"
         );
     }
 

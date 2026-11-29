@@ -1,0 +1,64 @@
+
+#
+# PLUGIN LANG
+# Version: PL
+#
+
+
+# Plugin's prefix
+prefix: "<gold>ServerChat <yellow>» <reset>"
+
+# Plugin's main messages
+plugin:
+  reload: "<prefix> <gold>Plugin <green>został pomyślnie przeładowany!"
+  abort: "<prefix> <red>Plugin <dark_red><b>uległ awarii</b>"
+
+# Player's main messages
+player:
+  # Placeholdery: <player>
+  never-played: "<prefix> <red>Gracz <white><player></white> nigdy nie grał na tym serwerze!"
+  # Placeholdery: <player>
+  offline: "<prefix> <red>Gracz <white><player></white> jest offline!"
+
+# Database messages
+database:
+  # ---------- Błędy
+  error-config: "<prefix> <red>Brakuje konfiguracji <gold>bazy danych <dark_grey>[sekcja database w config.yml]<red>!"
+  # Placeholdery: <type>
+  error-jdbc: "<prefix> <red>Nie znaleziono sterownika <gold>JDBC <red>dla <white><type>"
+  # Placeholdery: <type>
+  error-type: "<prefix> <red>Nieznany typ <gold>bazy danych <white><type><gray>. <red>Użyj <gold>MY_SQL <red>lub <gold>SQLITE! <dark_red>Przywracanie SQLITE...."
+  error-tables: "<prefix> <red>Nie udało się utworzyć tabel <gold>bazy danych<red>! <dark_red>StackTrace:<reset> <e>"
+  error-connect: "<prefix> <red>Nie udało się połączyć z <gold>bazą danych<red>! <dark_red>StackTrace:<reset> <e>"
+
+  # ---------- Połączenie
+  connected: "<prefix> <gold>Baza danych <green>została pomyślnie połączona!"
+  disconnected: "<prefix> <gold>Baza danych <green>została pomyślnie rozłączona!"
+  reload: "<prefix> <gold>Baza danych <green>została przeładowana!"
+  reload-error: "<prefix> <red>Przeładowanie <gold>bazy danych <red>nie powiodło się! Funkcje pozostają zablokowane."
+
+  # ---------- Przełączanie
+  locked: "<prefix> <red>Wszystkie funkcje korzystające z <gold>bazy danych <red>zostały zablokowane!"
+  # Placeholdery: <state>
+  toggle: "<prefix> <gray>Przełączono <gold>bazę danych<gray>. <red>Zablokowana: <white><state></white>"
+  still-disconnected: "<prefix> <red>Nie udało się przełączyć <gold>bazy danych<red>. Nadal jest rozłączona!"
+
+# Chat messages / info
+chat:
+  message-not-allowed: "<prefix> <red>Wpisana wiadomość zawiera niedozwolone znaki!"
+  ignore:
+    empty-error: "<prefix> <red>Nie masz nikogo oznaczonego jako ignorowany!"
+    # Placeholdery: <player>
+    player-not-ignored-error: "<prefix> <red>Gracz <white><player> <red>nie jest ignorowany!"
+    # Placeholdery: <player>
+    player-save-error: "<prefix> <red>Nie udało się zapisać danych ignorowania gracza <white><player><red>!"
+    # Placeholdery: <player>
+    player-load-error: "<prefix> <red>Nie udało się wczytać danych ignorowania gracza <white><player><red>!"
+
+# Direct Message / Reply messages
+message:
+  no-args: "<prefix> <gray>Użycie: <white>/message <player> <message>"
+  self: "<prefix> <red>Nie możesz wysłać prywatnej wiadomości do samego siebie!"
+  reply:
+    no-args: "<prefix> <gray>Użycie: <white>/reply <message>"
+    no-target: "<prefix> <red>Nie masz nikogo, komu możesz odpowiedzieć!"

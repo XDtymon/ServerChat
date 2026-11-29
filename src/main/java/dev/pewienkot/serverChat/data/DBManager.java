@@ -1,7 +1,7 @@
-package dev.pewienkot.pluginTemplate.data;
+package dev.pewienkot.serverChat.data;
 
-import dev.pewienkot.pluginTemplate.PluginTemplate;
-import dev.pewienkot.pluginTemplate.messages.Messages;
+import dev.pewienkot.serverChat.ServerChatPlugin;
+import dev.pewienkot.serverChat.messages.Messages;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.Bukkit;
 
@@ -13,14 +13,14 @@ public class DBManager {
         DISABLED
     }
 
-    private final PluginTemplate plugin;
+    private final ServerChatPlugin plugin;
     private final Messages msg;
 
     private final DBConnection dbConnection;
 
     private volatile boolean locked = false;
 
-    public DBManager(PluginTemplate plugin) {
+    public DBManager(ServerChatPlugin plugin) {
         this.plugin = plugin;
         this.msg = plugin.messages();
 

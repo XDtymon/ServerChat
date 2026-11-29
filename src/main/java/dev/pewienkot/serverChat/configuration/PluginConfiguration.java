@@ -1,13 +1,12 @@
-package dev.pewienkot.pluginTemplate.configuration;
+package dev.pewienkot.serverChat.configuration;
 
-import dev.pewienkot.pluginTemplate.PluginTemplate;
-import dev.pewienkot.pluginTemplate.messages.Message;
+import dev.pewienkot.serverChat.ServerChatPlugin;
+import dev.pewienkot.serverChat.messages.Message;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 
-import java.awt.*;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
@@ -33,25 +32,30 @@ public class PluginConfiguration {
 
     // ======================================================== FIELDS
 
-    private final PluginTemplate plugin;
+    private final ServerChatPlugin plugin;
 
     private TagResolver prefix;
     private String language;
-    private int updateTime;
     private boolean debug;
 
     private FileConfiguration lang;
 
+    private String directMessageFormat;
+    private String messageFormat;
+
+    private String joinMessage;
+    private String quitMessage;
+
     // ======================================================== REGISTRY
 
-    public PluginConfiguration(PluginTemplate plugin) {
+    public PluginConfiguration(ServerChatPlugin plugin) {
         this.plugin = plugin;
         load();
     }
 
     /**
      * Loads config and lang
-     * Used for {@link PluginTemplate#reload()}
+     * Used for {@link ServerChatPlugin#reload()}
      * */
     public void load() {
         plugin.saveDefaultConfig();
@@ -61,9 +65,13 @@ public class PluginConfiguration {
         saveBundledLanguages();
         language = readLanguage(config);
         lang = loadLanguage(language);
-        updateTime = readUpdateTime(config);
         debug = readDebug(config);
-        prefix = Placeholder.parsed("prefix", lang.getString("prefix", "<gray>[<gold>BoxMoneyConverter</gold>]"));
+        prefix = Placeholder.parsed("prefix", lang.getString("prefix", "<gray>[<gold>ServerChat</gold>]"));
+
+        directMessageFormat = readString(config, "direct-message-format", "<yellow><sender> <gold>»</gold> <target></yellow> <dark_gray>x <reset><message>");
+        messageFormat = readString(config, "message-format", "<white><name> <reset><dark_gray> >> <gray><message>");
+        joinMessage = readString(config, "join-message", "<dark_gray>[<green>+</green>]<gray> <player>");
+        quitMessage = readString(config, "quit-message", "<dark_gray>[<red>-</red>]<gray> <player>");
 
         plugin.getLogger().info("Successfully loaded plugin's configuration!");
 
@@ -73,7 +81,7 @@ public class PluginConfiguration {
 
     /**
      * Same as load <p>
-     * Used in {@link PluginTemplate#reload()}
+     * Used in {@link ServerChatPlugin#reload()}
      */
     public void reload() {
         load();
@@ -95,6 +103,10 @@ public class PluginConfiguration {
 
     private int readInt(FileConfiguration config, String path, int defaultValue) {
         return config.getInt(path, defaultValue);
+    }
+
+    private String readString(FileConfiguration config, String path, String defaultValue) {
+        return config.getString(path, defaultValue);
     }
 
     private Message readMessage(FileConfiguration config, String path, String defaultValue) {
@@ -181,11 +193,6 @@ public class PluginConfiguration {
         return language;
     }
 
-    /** Current Update Time  */
-    public int updateTime() {
-        return updateTime;
-    }
-
     /** @return Language configuration file */
     public FileConfiguration lang() {
         return lang;
@@ -196,4 +203,19 @@ public class PluginConfiguration {
         return debug;
     }
 
+    public String directMessageFormat() {
+        return directMessageFormat;
+    }
+
+    public String messageFormat() {
+        return messageFormat;
+    }
+
+    public String joinMessage() {
+        return joinMessage;
+    }
+
+    public String quitMessage() {
+        return quitMessage;
+    }
 }
