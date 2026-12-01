@@ -44,7 +44,10 @@ permissions:
     children:
       - serverchat.bypass-filter
       - serverchat.color
+      - serverchat.bypass-cooldown
 
+  serverchat.bypass-cooldown:
+    default: false
 
   serverchat.bypass-filter:
     default: false

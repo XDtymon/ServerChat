@@ -61,6 +61,7 @@ public class Messages {
 
     // ---------- CHAT
     public final Message CHAT_MESSAGE_NOT_ALLOWED;
+    public final Message CHAT_MESSAGE_COOLDOWN;
 
     // ---------- MESSAGE & REPLY
     public final Message MESSAGE_ILLEGAL_ARGS;
@@ -191,6 +192,11 @@ public class Messages {
         CHAT_MESSAGE_NOT_ALLOWED = textFromLang(
                 "chat.message-not-allowed",
                 "<prefix> <red>Typed message contains illegal chars!"
+        );
+
+        CHAT_MESSAGE_COOLDOWN = textFromLang(
+                "chat.cooldown",
+                "<prefix> <red>Wait sometime before next message!"
         );
 
         // ------------------------------------------------------------------------------------------------------------------ MESSAGE

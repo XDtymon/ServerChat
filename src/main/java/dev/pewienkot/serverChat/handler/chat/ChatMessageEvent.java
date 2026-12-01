@@ -15,26 +15,28 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.checkerframework.checker.units.qual.A;
 
+import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 public class ChatMessageEvent implements Listener {
 
+    // ========================================== FIELDS
+
+    private static final String BYPASS_COOLDOWN = "serverchat.bypass-cooldown";
+
     private static final MiniMessage MM = MiniMessage.miniMessage();
     private static final PlainTextComponentSerializer PLAIN = PlainTextComponentSerializer.plainText();
-    private static final TagResolver COLOR_TAGS = TagResolver.resolver(StandardTags.color(), StandardTags.decorations(), StandardTags.reset());
-
-    // dozwolone: litery (Unicode), cyfry, spacje i znaki interpunkcyjne + kilka symboli
-    private static final Pattern DISALLOWED =
-            Pattern.compile("[^\\p{L}\\p{N}\\p{Zs}\\p{P}<>+=$^|~`]");
-
-    // wariant tylko łacina + polskie znaki:
-    // Pattern.compile("[^a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻ0-9 \\p{P}<>+=$^|~`]");
 
     private final Messages messages;
     private final ChatHandler chatHandler;
     private final PluginConfiguration configuration;
+
+    // ========================================== INITIALIZATION
 
     public ChatMessageEvent(ServerChatPlugin plugin) {
         this.messages = plugin.messages();
@@ -42,13 +44,30 @@ public class ChatMessageEvent implements Listener {
         this.configuration = plugin.configuration();
     }
 
-
+    // ========================================== MESSAGE
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onChat(AsyncChatEvent event) {
         Player player = event.getPlayer();
         UUID playerUUID = player.getUniqueId();
+
+        if (chatHandler.chatCooldown().hasCooldown(playerUUID)) {
+            messages.CHAT_MESSAGE_COOLDOWN.message().send(player);
+            event.setCancelled(true);
+            return;
+        }
+
         String plain = PLAIN.serialize(event.message());
+
+
+        // --- Formated message
+        Component newMessage = chatHandler.chatFilter().message(player, plain);
+
+        if (newMessage == null) {
+            messages.CHAT_MESSAGE_NOT_ALLOWED.message().send(player);
+            event.setCancelled(true);
+            return;
+        }
 
         // --- Removes ignored players
         event.viewers().removeIf(audience ->
@@ -56,32 +75,19 @@ public class ChatMessageEvent implements Listener {
                         && !viewer.equals(player)
                         && chatHandler.chatIgnoreHandler().isIgnored(player, viewer));
 
-        // --- Checks is sender has bypasses the char filter
-        if (!player.hasPermission("serverchat.bypass-filter")) {
-            String cleaned = DISALLOWED.matcher(plain).replaceAll("");
-            if (cleaned.isBlank()) {
-                event.setCancelled(true);
-                messages.CHAT_MESSAGE_NOT_ALLOWED.message().send(player);
-                return;
-            }
-            plain = cleaned;
-        }
-
         // --- Sender's prefix
         Component prefix = chatHandler.prefixCacheHandler().prefix(playerUUID);
 
-        // --- New message component
-        Component newMessage = player.hasPermission("serverchat.color")
-                ? MM.deserialize(plain, COLOR_TAGS)
-                : Component.text(plain);
-
         // --- New message
         event.renderer(ChatRenderer.viewerUnaware((source, displayName, message) ->
-            MM.deserialize(configuration.messageFormat(), TagResolver.resolver(
-                    Placeholder.component("prefix", prefix),
-                    Placeholder.unparsed("name", source.getName()),
-                    Placeholder.component("message", newMessage)
-            ))
+                MM.deserialize(configuration.messageFormat(), TagResolver.resolver(
+                        Placeholder.component("prefix", prefix),
+                        Placeholder.unparsed("name", source.getName()),
+                        Placeholder.component("message", newMessage)
+                ))
         ));
+
+        if (!player.hasPermission(BYPASS_COOLDOWN)) chatHandler.chatCooldown().applyCooldown(playerUUID);
     }
+
 }

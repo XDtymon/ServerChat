@@ -6,7 +6,7 @@
 
 
 # Plugin's prefix
-prefix: "<gold>ServerChat <yellow>» <reset>"
+prefix: "<gold>ServerChat <yellow>»<reset>"
 
 # Plugin's main messages
 plugin:
@@ -46,6 +46,7 @@ database:
 # Chat messages / info
 chat:
   message-not-allowed: "<prefix> <red>Wpisana wiadomość zawiera niedozwolone znaki!"
+  cooldown: "<prefix> <redPoczekaj troche przed następną wiadomością!"
   ignore:
     empty-error: "<prefix> <red>Nie masz nikogo oznaczonego jako ignorowany!"
     # Placeholdery: <player>

@@ -10,11 +10,15 @@ public class ChatHandler {
     private final ChatIgnoreHandler chatIgnoreHandler;
     private final PrefixCacheHandler prefixCacheHandler;
     private final DirectMessageHandler directMessageHandler;
+    private final ChatFilter chatFilter;
+    private final ChatCooldown chatCooldown;
 
     public ChatHandler(ServerChatPlugin plugin) {
         this.chatIgnoreHandler = new ChatIgnoreHandler(plugin);
         this.prefixCacheHandler = new PrefixCacheHandler(plugin);
         this.directMessageHandler = new DirectMessageHandler(plugin);
+        this.chatFilter = new ChatFilter(plugin);
+        this.chatCooldown = new ChatCooldown(plugin);
     }
 
     public PrefixCacheHandler prefixCacheHandler() {
@@ -27,5 +31,13 @@ public class ChatHandler {
 
     public DirectMessageHandler directMessageHandler() {
         return directMessageHandler;
+    }
+
+    public ChatFilter chatFilter() {
+        return chatFilter;
+    }
+
+    public ChatCooldown chatCooldown() {
+        return chatCooldown;
     }
 }

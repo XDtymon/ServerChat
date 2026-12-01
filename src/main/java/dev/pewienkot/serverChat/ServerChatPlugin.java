@@ -6,6 +6,7 @@ import dev.pewienkot.serverChat.command.pluginTemplate.ServerChatCommandTree;
 import dev.pewienkot.serverChat.configuration.PluginConfiguration;
 import dev.pewienkot.serverChat.data.DBManager;
 import dev.pewienkot.serverChat.handler.ListenerHandler;
+import dev.pewienkot.serverChat.handler.chat.ChatFilter;
 import dev.pewienkot.serverChat.handler.chat.ChatHandler;
 import dev.pewienkot.serverChat.handler.directMessage.DirectMessageHandler;
 import dev.pewienkot.serverChat.messages.Messages;

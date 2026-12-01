@@ -40,11 +40,15 @@ public class PluginConfiguration {
 
     private FileConfiguration lang;
 
+    private long messageCooldown;
+
     private String directMessageFormat;
     private String messageFormat;
 
     private String joinMessage;
     private String quitMessage;
+
+    private String baseChars;
 
     // ======================================================== REGISTRY
 
@@ -68,10 +72,16 @@ public class PluginConfiguration {
         debug = readDebug(config);
         prefix = Placeholder.parsed("prefix", lang.getString("prefix", "<gray>[<gold>ServerChat</gold>]"));
 
+        messageCooldown = readLong(config, "message-cooldown", 2500L);
         directMessageFormat = readString(config, "direct-message-format", "<yellow><sender> <gold>»</gold> <target></yellow> <dark_gray>x <reset><message>");
         messageFormat = readString(config, "message-format", "<white><name> <reset><dark_gray> >> <gray><message>");
         joinMessage = readString(config, "join-message", "<dark_gray>[<green>+</green>]<gray> <player>");
         quitMessage = readString(config, "quit-message", "<dark_gray>[<red>-</red>]<gray> <player>");
+        baseChars = readString(config, "whitelistedChars",
+       "abcdefghijklmnopqrstuvwxyz"
+                + "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                + "0123456789"
+                + " !@#$%^*()_=+;:'\",./?`~|{}-[]\\");
 
         plugin.getLogger().info("Successfully loaded plugin's configuration!");
 
@@ -105,6 +115,10 @@ public class PluginConfiguration {
         return config.getInt(path, defaultValue);
     }
 
+    private long readLong(FileConfiguration config, String path, long defaultValue) {
+        return config.getLong(path, defaultValue);
+    }
+
     private String readString(FileConfiguration config, String path, String defaultValue) {
         return config.getString(path, defaultValue);
     }
@@ -131,7 +145,7 @@ public class PluginConfiguration {
         for (String code : BUNDLED_LANGUAGES) {
             String path = "language/" + code + ".yml";
 
-            if (plugin.getResource(path) == null) continue; // nie ma go w jarze
+            if (plugin.getResource(path) == null) continue;
             if (languageFile(code).exists()) continue;
 
             plugin.saveResource(path, false);
@@ -203,6 +217,10 @@ public class PluginConfiguration {
         return debug;
     }
 
+    public long messageCooldown() {
+        return messageCooldown;
+    }
+
     public String directMessageFormat() {
         return directMessageFormat;
     }
@@ -217,5 +235,9 @@ public class PluginConfiguration {
 
     public String quitMessage() {
         return quitMessage;
+    }
+
+    public String baseChars() {
+        return baseChars;
     }
 }

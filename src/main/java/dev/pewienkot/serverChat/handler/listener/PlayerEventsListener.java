@@ -14,6 +14,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 
 import java.sql.SQLException;
+import java.util.UUID;
 
 public class PlayerEventsListener implements Listener {
 
@@ -66,9 +67,10 @@ public class PlayerEventsListener implements Listener {
     public void onPlayerLeave(PlayerQuitEvent event) {
         Player player = event.getPlayer();
         String playerName = player.getName();
+        UUID uuid = player.getUniqueId();
 
         try {
-            plugin.chatHandler().chatIgnoreHandler().save(player.getUniqueId());
+            plugin.chatHandler().chatIgnoreHandler().save(uuid);
         } catch (SQLException e) {
 
             plugin.messages().CHAT_IGNORE_SAVE_ERROR.message(
@@ -77,7 +79,8 @@ public class PlayerEventsListener implements Listener {
 
         }
 
-        plugin.chatHandler().prefixCacheHandler().quit(player.getUniqueId());
+        plugin.chatHandler().prefixCacheHandler().quit(uuid);
+        plugin.chatHandler().chatCooldown().clear(uuid);
 
         event.quitMessage(MM.deserialize(
                 plugin.configuration().quitMessage(),

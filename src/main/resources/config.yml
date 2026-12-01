@@ -34,6 +34,10 @@ update-time: 1
 #   CHAT
 #
 
+# Cooldown between global chat messages
+# Defined In ms [3s -> 3000]
+message-cooldown: 2500
+
 # Placeholders:
 # <prefix> - Player's prefix
 join-message: "<dark_gray>[<green>+</green>]<gray> <player>"
@@ -52,6 +56,15 @@ message-format: "<prefix> <white><name> <reset><dark_gray>x <gray><message>"
 # <sender> - Message sender
 # <target> - Message target
 direct-message-format: "<yellow><sender> <gold>»</gold> <target></yellow> <dark_gray>x <reset><message>"
+
+# Available chars in messages
+whitelistedChars: "
+    abcdefghijklmnopqrstuvwxyz
+    ABCDEFGHIJKLMNOPQRSTUVWXYZ
+    ąćęłńóśźżĄĆĘŁŃÓŚŹŻ
+    0123456789
+     !@#$%^*()_=+;:'\",./?`~|{}-[]\\
+"
 
 
 
