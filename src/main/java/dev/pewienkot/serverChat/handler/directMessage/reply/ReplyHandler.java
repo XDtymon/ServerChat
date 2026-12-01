@@ -26,6 +26,13 @@ public class ReplyHandler {
         replyTargets.put(target, sender);
     }
 
+    public void updateSingle(
+            UUID sender,
+            UUID target
+    ) {
+        replyTargets.put(sender, target);
+    }
+
     public UUID replyTarget(UUID sender) {
         return replyTargets.get(sender);
     }

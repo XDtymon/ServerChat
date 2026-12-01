@@ -1,6 +1,7 @@
 package dev.pewienkot.serverChat.handler.directMessage;
 
 import dev.pewienkot.serverChat.ServerChatPlugin;
+import dev.pewienkot.serverChat.handler.chat.ignore.ChatIgnoreHandler;
 import dev.pewienkot.serverChat.handler.directMessage.reply.ReplyHandler;
 import dev.pewienkot.serverChat.messages.Message;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
@@ -13,10 +14,12 @@ public class DirectMessageHandler {
 
     private final ServerChatPlugin plugin;
     private final ReplyHandler replyHandler;
+    private final ChatIgnoreHandler chatIgnoreHandler;
 
     public DirectMessageHandler(ServerChatPlugin plugin) {
         this.plugin = plugin;
         this.replyHandler = new ReplyHandler();
+        this.chatIgnoreHandler = plugin.chatHandler().chatIgnoreHandler();
     }
 
     /**
@@ -44,12 +47,23 @@ public class DirectMessageHandler {
                 Placeholder.unparsed("message", message)
         );
 
-        parsedMessage.send(target);
+        boolean ignored = chatIgnoreHandler.isIgnored(sender, target);
+
+        if (!ignored) parsedMessage.send(target);
         parsedMessage.send(sender);
-        replyHandler.update(
-                sender.getUniqueId(),
-                target.getUniqueId()
-        );
+
+        if (!ignored) {
+            replyHandler.update(
+                    sender.getUniqueId(),
+                    target.getUniqueId()
+            );
+        } else {
+            replyHandler.updateSingle(
+                    sender.getUniqueId(),
+                    target.getUniqueId()
+            );
+        }
+
     }
 
     /**
